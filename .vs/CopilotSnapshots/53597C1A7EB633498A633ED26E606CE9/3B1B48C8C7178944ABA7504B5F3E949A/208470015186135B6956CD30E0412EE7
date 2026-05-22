@@ -1,0 +1,54 @@
+﻿using Microsoft.EntityFrameworkCore;
+using Model.Domain.Entidades;
+
+namespace Model.Contet_Db
+{
+    public class AppDBContext : DbContext
+    {
+        public AppDBContext(DbContextOptions<AppDBContext> options) : base(options)
+        {
+        }
+
+        public DbSet<Usuario> Usuarios { get; set; }
+        public DbSet<Account> Accounts { get; set; }
+        public DbSet<Card> Cards { get; set; }
+        public DbSet<Movements_Account> Movements_Accounts { get; set; }
+        public DbSet<Transacction> Transacctions { get; set; }
+
+        protected override void OnModelCreating(ModelBuilder modelBuilder)
+        {
+            base.OnModelCreating(modelBuilder);
+
+            modelBuilder.Entity<Account>(entity =>
+            {
+                entity.OwnsOne(a => a.Account_Number, owned =>
+                {
+                    owned.Property(p => p.Type_Of_Account).HasColumnName("Type_Of_Account").HasMaxLength(3);
+                    owned.Property(p => p.Number_Of_Account).HasColumnName("Number_Of_Account").HasMaxLength(6);
+                    owned.Property(p => p.Digits_Of_Control).HasColumnName("Digits_Of_Control").HasMaxLength(1);
+                });
+            });
+
+            modelBuilder.Entity<Card>(entity =>
+            {
+                entity.OwnsOne(c => c.PAM_Card, owned =>
+                {
+                    owned.Property(p => p.Bank_Entity_Emiter).HasColumnName("Bank_Entity_Emiter");
+                    owned.Property(p => p.Bank_Bin_Emiter).HasColumnName("Bank_Bin_Emiter");
+                    owned.Property(p => p.Acound_Linked_Info).HasColumnName("Acound_Linked_Info").HasMaxLength(9);
+                });
+
+                entity.OwnsOne(c => c.Expiration_Date, owned =>
+                {
+                    owned.Property(p => p.MM).HasColumnName("Expiration_MM").HasMaxLength(2);
+                    owned.Property(p => p.YY).HasColumnName("Expiration_YY").HasMaxLength(2);
+                });
+
+                entity.OwnsOne(c => c.CVV_Card, owned =>
+                {
+                    owned.Property(p => p.CVV_Number).HasColumnName("CVV_Number").HasMaxLength(3);
+                });
+            });
+        }
+    }
+}

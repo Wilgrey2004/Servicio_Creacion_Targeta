@@ -1,0 +1,107 @@
+﻿using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+using Model.Contet_Db;
+
+namespace Prueba_Cliente_Emizor_Transferencias.Controllers
+{
+    [ApiController]
+    [Route("[controller]")]
+    public class TransacctionController : ControllerBase
+    {
+        private readonly AppDBContext _context;
+        public TransacctionController(AppDBContext context)
+        {
+            _context = context;
+        }
+        [HttpGet]
+        public async Task<IActionResult> GetAll()
+        {
+            try
+            {
+                var lista_transacciones = await _context.Transacctions
+                    .AsNoTracking()
+                    .Select(t => new
+                    {
+                        t.ID_Transacction,
+                        t.Created_At,
+                        t.ReferceConcept,
+                        Movements = t.Movements.Select(m => new
+                        {
+                            m.ID_Movements,
+                            m.Type_Movements,
+                            m.Amount,
+                            m.ID_Account,
+
+                        }).ToList()
+                    })
+                    .ToListAsync();
+
+                return StatusCode(200, lista_transacciones);
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, $"Internal server error: {ex.Message}");
+            }
+        }
+
+
+        [HttpGet("{id}")]
+        public async Task<IActionResult> GetByID(Guid id)
+        {
+            try
+            {
+                var transaccion = await _context.Transacctions
+                    .AsNoTracking()
+                    .Where(t => t.ID_Transacction == id)
+                    .Select(t => new
+                    {
+                        t.ID_Transacction,
+                        t.Created_At,
+                        t.ReferceConcept,
+                        Movements = t.Movements.Select(m => new
+                        {
+                            m.ID_Movements,
+                            m.Type_Movements,
+                            m.Amount,
+                            m.ID_Account,
+                            
+                        })
+                    })
+                    .ToListAsync();
+
+                if (transaccion == null)
+                {
+                    return StatusCode(404, $"Transacction with ID {id} not found.");
+                }
+
+                if (transaccion.Count > 1)
+                {
+                    return StatusCode(404, $"Multiple transacctions found with ID {id}.");
+                }
+
+                return StatusCode(200, transaccion);
+
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, $"Internal server error: {ex.Message}");
+            }
+
+        }
+
+
+        [HttpPost]
+        public async Task<IActionResult> Create() {
+
+            try
+            {
+               
+               return StatusCode(200, "Transacction created successfully.");
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, $"Internal server error: {ex.Message}");
+            }
+        }
+    }
+}

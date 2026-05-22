@@ -1,0 +1,41 @@
+﻿using Microsoft.EntityFrameworkCore;
+using System;
+using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
+using System.Text;
+
+namespace Model.Domain.Entidades.Acound
+{
+    [Owned]
+    public class Account_Number
+    {
+
+        public Account_Number()
+        {
+            Number_Of_Account = Make_Number_Of_Acound();
+        }
+
+        [MaxLength(3)]
+        string Type_Of_Account { get; set; } = "401";
+
+        [MaxLength(6)]
+        [MinLength(5)]
+        string Number_Of_Account { get; set; }
+
+        [MaxLength(1)]
+        string Digits_Of_Control { get; set; }= "1";
+
+
+        private string Make_Number_Of_Acound ()
+        {
+            Random random = new Random();
+            return random.Next(10000, 1000000).ToString();
+        }
+
+        public override string ToString()
+        {
+            return $"{Type_Of_Account}{Number_Of_Account}{Digits_Of_Control}";
+        }
+
+    }
+}

@@ -1,0 +1,461 @@
+[
+  {
+    "ContainingType": "Prueba_Cliente_Emizor_Transferencias.Controllers.AccountController",
+    "Method": "GetAll",
+    "RelativePath": "Account",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Prueba_Cliente_Emizor_Transferencias.Controllers.AccountController",
+    "Method": "Create",
+    "RelativePath": "Account",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "request",
+        "Type": "Prueba_Cliente_Emizor_Transferencias.Controllers.AccountController\u002BCreateAccountRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Prueba_Cliente_Emizor_Transferencias.Controllers.AccountController",
+    "Method": "GetById",
+    "RelativePath": "Account/{id}",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Guid",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Prueba_Cliente_Emizor_Transferencias.Controllers.AccountController",
+    "Method": "Update",
+    "RelativePath": "Account/{id}",
+    "HttpMethod": "PUT",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Guid",
+        "IsRequired": true
+      },
+      {
+        "Name": "request",
+        "Type": "Prueba_Cliente_Emizor_Transferencias.Controllers.AccountController\u002BUpdateAccountRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Prueba_Cliente_Emizor_Transferencias.Controllers.AccountController",
+    "Method": "Delete",
+    "RelativePath": "Account/{id}",
+    "HttpMethod": "DELETE",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Guid",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Prueba_Cliente_Emizor_Transferencias.Controllers.AccountController",
+    "Method": "RegenerateAccountNumber",
+    "RelativePath": "Account/{id}/regenerate-number",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Guid",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Prueba_Cliente_Emizor_Transferencias.Controllers.AccountController",
+    "Method": "GetByUserId",
+    "RelativePath": "Account/by-user/{userId}",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "userId",
+        "Type": "System.Guid",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Prueba_Cliente_Emizor_Transferencias.Controllers.CardController",
+    "Method": "GetAll",
+    "RelativePath": "Card",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Prueba_Cliente_Emizor_Transferencias.Controllers.CardController",
+    "Method": "Create",
+    "RelativePath": "Card",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "request",
+        "Type": "Prueba_Cliente_Emizor_Transferencias.Controllers.CardController\u002BCreateCardRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Prueba_Cliente_Emizor_Transferencias.Controllers.CardController",
+    "Method": "GetById",
+    "RelativePath": "Card/{id}",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Guid",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Prueba_Cliente_Emizor_Transferencias.Controllers.CardController",
+    "Method": "Update",
+    "RelativePath": "Card/{id}",
+    "HttpMethod": "PUT",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Guid",
+        "IsRequired": true
+      },
+      {
+        "Name": "request",
+        "Type": "Prueba_Cliente_Emizor_Transferencias.Controllers.CardController\u002BUpdateCardRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Prueba_Cliente_Emizor_Transferencias.Controllers.CardController",
+    "Method": "Delete",
+    "RelativePath": "Card/{id}",
+    "HttpMethod": "DELETE",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Guid",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Prueba_Cliente_Emizor_Transferencias.Controllers.CardController",
+    "Method": "ReplaceCard",
+    "RelativePath": "Card/{id}/replace",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Guid",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Prueba_Cliente_Emizor_Transferencias.Controllers.CardController",
+    "Method": "GetAllByUser",
+    "RelativePath": "Card/by-user/{userId}",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "userId",
+        "Type": "System.Guid",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Prueba_Cliente_Emizor_Transferencias.Controllers.Movements_AccountController",
+    "Method": "GetAll",
+    "RelativePath": "Movements_Account",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Prueba_Cliente_Emizor_Transferencias.Controllers.Movements_AccountController",
+    "Method": "Create",
+    "RelativePath": "Movements_Account",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "request",
+        "Type": "Prueba_Cliente_Emizor_Transferencias.Controllers.Movements_AccountController\u002BCreateMovementRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Prueba_Cliente_Emizor_Transferencias.Controllers.Movements_AccountController",
+    "Method": "GetByIdAcount",
+    "RelativePath": "Movements_Account/{id}",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Guid",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Prueba_Cliente_Emizor_Transferencias.Controllers.Movements_AccountController",
+    "Method": "GetByIdMovement",
+    "RelativePath": "Movements_Account/by-movement/{id}",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Guid",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Prueba_Cliente_Emizor_Transferencias.Controllers.Movements_AccountController",
+    "Method": "UpdateByMovementId",
+    "RelativePath": "Movements_Account/by-movement/{id}",
+    "HttpMethod": "PUT",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Guid",
+        "IsRequired": true
+      },
+      {
+        "Name": "request",
+        "Type": "Prueba_Cliente_Emizor_Transferencias.Controllers.Movements_AccountController\u002BUpdateMovementRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Prueba_Cliente_Emizor_Transferencias.Controllers.Movements_AccountController",
+    "Method": "DeleteByMovementId",
+    "RelativePath": "Movements_Account/by-movement/{id}",
+    "HttpMethod": "DELETE",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Guid",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Prueba_Cliente_Emizor_Transferencias.Controllers.TransacctionController",
+    "Method": "GetAll",
+    "RelativePath": "Transacction",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Prueba_Cliente_Emizor_Transferencias.Controllers.TransacctionController",
+    "Method": "Create",
+    "RelativePath": "Transacction",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "request",
+        "Type": "Prueba_Cliente_Emizor_Transferencias.Controllers.TransacctionController\u002BCreateTransacctionRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Prueba_Cliente_Emizor_Transferencias.Controllers.TransacctionController",
+    "Method": "GetByID",
+    "RelativePath": "Transacction/{id}",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Guid",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Prueba_Cliente_Emizor_Transferencias.Controllers.TransacctionController",
+    "Method": "GetByTwoAccounts",
+    "RelativePath": "Transacction/find-by-two-accounts",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "ID_Account_Origin",
+        "Type": "System.Guid",
+        "IsRequired": false
+      },
+      {
+        "Name": "ID_Account_Destination",
+        "Type": "System.Guid",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Prueba_Cliente_Emizor_Transferencias.Controllers.UsuarioController",
+    "Method": "GetAll",
+    "RelativePath": "Usuario",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Prueba_Cliente_Emizor_Transferencias.Controllers.UsuarioController",
+    "Method": "Create",
+    "RelativePath": "Usuario",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "request",
+        "Type": "Prueba_Cliente_Emizor_Transferencias.Controllers.UsuarioController\u002BUsuarioCreateRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Prueba_Cliente_Emizor_Transferencias.Controllers.UsuarioController",
+    "Method": "GetById",
+    "RelativePath": "Usuario/{id}",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Guid",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Prueba_Cliente_Emizor_Transferencias.Controllers.UsuarioController",
+    "Method": "Login",
+    "RelativePath": "Usuario/login",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "request",
+        "Type": "Prueba_Cliente_Emizor_Transferencias.Controllers.UsuarioController\u002BLoginRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Prueba_Cliente_Emizor_Transferencias.Controllers.WeatherForecastController",
+    "Method": "Get",
+    "RelativePath": "WeatherForecast",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": [
+      {
+        "Type": "System.Collections.Generic.IEnumerable\u00601[[Prueba_Cliente_Emizor_Transferencias.WeatherForecast, Prueba_Cliente_Emizor_Transferencias, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ],
+    "EndpointName": "GetWeatherForecast"
+  }
+]

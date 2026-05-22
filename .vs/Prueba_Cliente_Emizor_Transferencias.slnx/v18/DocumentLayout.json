@@ -1,0 +1,54 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\Wilgrey\\source\\repos\\Prueba_Cliente_Emizor_Transferencias\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{EDEB7E4D-7607-6C3A-11B1-41226A6C44AA}|Prueba_Cliente_Emizor_Transferencias\\Prueba_Cliente_Emizor_Transferencias.csproj|c:\\users\\wilgrey\\source\\repos\\prueba_cliente_emizor_transferencias\\prueba_cliente_emizor_transferencias\\controllers\\usuariocontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{EDEB7E4D-7607-6C3A-11B1-41226A6C44AA}|Prueba_Cliente_Emizor_Transferencias\\Prueba_Cliente_Emizor_Transferencias.csproj|solutionrelative:prueba_cliente_emizor_transferencias\\controllers\\usuariocontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{EDEB7E4D-7607-6C3A-11B1-41226A6C44AA}|Prueba_Cliente_Emizor_Transferencias\\Prueba_Cliente_Emizor_Transferencias.csproj|c:\\users\\wilgrey\\source\\repos\\prueba_cliente_emizor_transferencias\\prueba_cliente_emizor_transferencias\\controllers\\transacctioncontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{EDEB7E4D-7607-6C3A-11B1-41226A6C44AA}|Prueba_Cliente_Emizor_Transferencias\\Prueba_Cliente_Emizor_Transferencias.csproj|solutionrelative:prueba_cliente_emizor_transferencias\\controllers\\transacctioncontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 1,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "TransacctionController.cs",
+              "DocumentMoniker": "C:\\Users\\Wilgrey\\source\\repos\\Prueba_Cliente_Emizor_Transferencias\\Prueba_Cliente_Emizor_Transferencias\\Controllers\\TransacctionController.cs",
+              "RelativeDocumentMoniker": "Prueba_Cliente_Emizor_Transferencias\\Controllers\\TransacctionController.cs",
+              "ToolTip": "C:\\Users\\Wilgrey\\source\\repos\\Prueba_Cliente_Emizor_Transferencias\\Prueba_Cliente_Emizor_Transferencias\\Controllers\\TransacctionController.cs",
+              "RelativeToolTip": "Prueba_Cliente_Emizor_Transferencias\\Controllers\\TransacctionController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAJEAAABdAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-22T09:48:37.231Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "UsuarioController.cs",
+              "DocumentMoniker": "C:\\Users\\Wilgrey\\source\\repos\\Prueba_Cliente_Emizor_Transferencias\\Prueba_Cliente_Emizor_Transferencias\\Controllers\\UsuarioController.cs",
+              "RelativeDocumentMoniker": "Prueba_Cliente_Emizor_Transferencias\\Controllers\\UsuarioController.cs",
+              "ToolTip": "C:\\Users\\Wilgrey\\source\\repos\\Prueba_Cliente_Emizor_Transferencias\\Prueba_Cliente_Emizor_Transferencias\\Controllers\\UsuarioController.cs",
+              "RelativeToolTip": "Prueba_Cliente_Emizor_Transferencias\\Controllers\\UsuarioController.cs",
+              "ViewState": "AgIAAD4AAAAAAAAAAADwvysAAAA5AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-22T09:25:09.848Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

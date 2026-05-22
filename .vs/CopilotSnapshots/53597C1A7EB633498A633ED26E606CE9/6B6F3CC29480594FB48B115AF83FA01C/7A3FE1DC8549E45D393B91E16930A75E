@@ -1,0 +1,207 @@
+﻿using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+using Model.Contet_Db;
+using Model.Domain.Entidades;
+using Model.Domain.Entidades.Movements;
+
+namespace Prueba_Cliente_Emizor_Transferencias.Controllers
+{
+    [ApiController]
+    [Route("[controller]")]
+    public class TransacctionController : ControllerBase
+    {
+        private readonly AppDBContext _context;
+
+        public TransacctionController(AppDBContext context)
+        {
+            _context = context;
+        }
+
+        public class CreateTransacctionRequest
+        {
+            public Guid ID_Account_Origin { get; set; }
+            public Guid ID_Account_Destination { get; set; }
+            public decimal Amount { get; set; }
+            public string? ReferenceConcept { get; set; }
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> GetAll()
+        {
+            try
+            {
+                var lista_transacciones = await _context.Transacctions
+                    .AsNoTracking()
+                    .Select(t => new
+                    {
+                        t.ID_Transacction,
+                        t.Created_At,
+                        t.ReferceConcept,
+                        Movements = t.Movements.Select(m => new
+                        {
+                            m.ID_Movements,
+                            m.Type_Movements,
+                            m.Amount,
+                            m.ID_Account,
+
+                        }).ToList()
+                    })
+                    .ToListAsync();
+
+                return StatusCode(200, lista_transacciones);
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, $"Internal server error: {ex.Message}");
+            }
+        }
+
+
+        [HttpGet("{id}")]
+        public async Task<IActionResult> GetByID(Guid id)
+        {
+            try
+            {
+                var transaccion = await _context.Transacctions
+                    .AsNoTracking()
+                    .Where(t => t.ID_Transacction == id)
+                    .Select(t => new
+                    {
+                        t.ID_Transacction,
+                        t.Created_At,
+                        t.ReferceConcept,
+                        Movements = t.Movements.Select(m => new
+                        {
+                            m.ID_Movements,
+                            m.Type_Movements,
+                            m.Amount,
+                            m.ID_Account,
+
+                        })
+                    })
+                    .ToListAsync();
+
+                if (transaccion == null)
+                {
+                    return StatusCode(404, $"Transacction with ID {id} not found.");
+                }
+
+                if (transaccion.Count > 1)
+                {
+                    return StatusCode(404, $"Multiple transacctions found with ID {id}.");
+                }
+
+                return StatusCode(200, transaccion);
+
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, $"Internal server error: {ex.Message}");
+            }
+
+        }
+
+
+        [HttpPost]
+        public async Task<IActionResult> Create([FromBody] CreateTransacctionRequest request)
+        {
+            try
+            {
+                if (request.Amount <= 0)
+                {
+                    return BadRequest("Amount must be greater than zero.");
+                }
+
+                if (request.ID_Account_Origin == request.ID_Account_Destination)
+                {
+                    return BadRequest("Origin and destination accounts must be different.");
+                }
+
+                var accountOrigin = await _context.Accounts
+                    .FirstOrDefaultAsync(a => a.ID_Account == request.ID_Account_Origin);
+
+                var accountDestination = await _context.Accounts
+                    .FirstOrDefaultAsync(a => a.ID_Account == request.ID_Account_Destination);
+
+                if (accountOrigin is null || accountDestination is null)
+                {
+                    return NotFound("Origin or destination account was not found.");
+                }
+
+                if (accountOrigin.Balance < request.Amount)
+                {
+                    return BadRequest("Insufficient balance in origin account.");
+                }
+
+                using var dbTransaction = await _context.Database.BeginTransactionAsync();
+
+                var transacction = new Transacction
+                {
+                    ID_Transacction = Guid.NewGuid(),
+                    Created_At = DateTime.UtcNow,
+                    ReferceConcept = string.IsNullOrWhiteSpace(request.ReferenceConcept)
+                        ? "Transferencia entre cuentas"
+                        : request.ReferenceConcept,
+                    Movements = new List<Movements_Account>()
+                };
+
+                var movementOrigin = new Movements_Account
+                {
+                    ID_Movements = Guid.NewGuid(),
+                    Type_Movements = Type_Movements.Retiro,
+                    Amount = request.Amount,
+                    ID_Account = accountOrigin.ID_Account,
+                    Account = accountOrigin,
+                    ID_Transacction = transacction.ID_Transacction,
+                    Transacction = transacction
+                };
+
+                var movementDestination = new Movements_Account
+                {
+                    ID_Movements = Guid.NewGuid(),
+                    Type_Movements = Type_Movements.Ingreso,
+                    Amount = request.Amount,
+                    ID_Account = accountDestination.ID_Account,
+                    Account = accountDestination,
+                    ID_Transacction = transacction.ID_Transacction,
+                    Transacction = transacction
+                };
+
+                var movementAudit = new Movements_Account
+                {
+                    ID_Movements = Guid.NewGuid(),
+                    Type_Movements = Type_Movements.Ingreso,
+                    Amount = request.Amount,
+                    ID_Account = accountDestination.ID_Account,
+                    Account = accountDestination,
+                    ID_Transacction = transacction.ID_Transacction,
+                    Transacction = transacction
+                };
+
+                transacction.Movements.Add(movementOrigin);
+                transacction.Movements.Add(movementDestination);
+                transacction.Movements.Add(movementAudit);
+
+                accountOrigin.Balance -= request.Amount;
+                accountDestination.Balance += request.Amount;
+
+                _context.Transacctions.Add(transacction);
+
+                await _context.SaveChangesAsync();
+                await dbTransaction.CommitAsync();
+
+                return StatusCode(201, new
+                {
+                    transacction.ID_Transacction,
+                    transacction.Created_At,
+                    transacction.ReferceConcept,
+                    Message = "Transacction created successfully with 3 movements."
+                });
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, $"Internal server error: {ex.Message}");
+            }
+        }
+    }
+}

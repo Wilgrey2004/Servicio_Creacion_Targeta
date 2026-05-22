@@ -1,0 +1,26 @@
+﻿using Microsoft.EntityFrameworkCore;
+using Model.Domain.Entidades;
+using System;
+using System.Collections.Generic;
+using System.Text;
+
+namespace Model.Contet_Db
+{
+    public class AppDBContext : DbContext
+    {
+        public AppDBContext(DbContextOptions<AppDBContext> options): base(options)
+        {
+            
+        }
+
+        public DbSet<Domain.Entidades.Usuario> Usuarios { get; set; }
+        public DbSet<Domain.Entidades.Account> Accounts { get; set; }
+        public DbSet<Domain.Entidades.Card> Cards { get; set; }
+        public DbSet<Domain.Entidades.Movements_Account> Movements_Accounts { get; set; }
+        public DbSet<Domain.Entidades.Transacction> Transacctions { get; set; }
+
+        
+
+
+    }
+}
